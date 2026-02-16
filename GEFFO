@@ -1,0 +1,56 @@
+import HeroSection from "@/components/HeroSection";
+import MenuSection from "@/components/MenuSection";
+import OrderPanel from "@/components/OrderPanel";
+import ContactSection from "@/components/ContactSection";
+import { useCart } from "@/hooks/useCart";
+import { Coffee } from "lucide-react";
+
+const Index = () => {
+  const cart = useCart();
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Sticky nav */}
+      <nav className="fixed top-0 left-0 right-0 z-40 bg-background/80 backdrop-blur-lg border-b border-border/50">
+        <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Coffee className="w-5 h-5 text-primary" />
+            <span className="font-bold text-foreground tracking-wider text-lg">GEFFO</span>
+          </div>
+          <div className="hidden md:flex items-center gap-8">
+            <a href="#menu" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              Menu
+            </a>
+            <a href="#contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              Contact
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <HeroSection />
+      <MenuSection cart={cart.items} onAdd={cart.addItem} onRemove={cart.removeItem} />
+      <ContactSection />
+
+      {/* Footer */}
+      <footer className="border-t border-border py-8 px-6 text-center">
+        <p className="text-muted-foreground text-sm">
+          © {new Date().getFullYear()} GEFFO. The World in Every Cup.
+        </p>
+      </footer>
+
+      <OrderPanel
+        items={cart.items}
+        total={cart.total}
+        totalItems={cart.totalItems}
+        note={cart.note}
+        onNoteChange={cart.setNote}
+        onRemove={cart.removeItem}
+        onClear={cart.clearCart}
+        onSend={cart.sendToWhatsApp}
+      />
+    </div>
+  );
+};
+
+export default Index;
